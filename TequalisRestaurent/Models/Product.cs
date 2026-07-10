@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace TequalisRestaurent.Models
 {
-    public class Product
+    public class Product:IEntity
     {
         public int ProductId { get; set; }
 

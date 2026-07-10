@@ -3,7 +3,7 @@ using System.Net.Http.Headers;
 
 namespace TequalisRestaurent.Models
 {
-    public class OrderItem
+    public class OrderItem:IEntity
     {
         public int OrderItemId { get; set; }
 
