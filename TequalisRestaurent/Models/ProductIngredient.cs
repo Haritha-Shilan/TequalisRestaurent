@@ -2,7 +2,7 @@
 
 namespace TequalisRestaurent.Models
 {
-    public class ProductIngredient
+    public class ProductIngredient:IEntity
     {
         public int ProductId { get; set; }
 

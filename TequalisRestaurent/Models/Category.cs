@@ -2,7 +2,7 @@
 
 namespace TequalisRestaurent.Models
 {
-    public class Category
+    public class Category:IEntity
     {
         public int CategoryId { get; set; }
 

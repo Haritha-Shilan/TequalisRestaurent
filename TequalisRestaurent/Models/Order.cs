@@ -2,7 +2,7 @@
 
 namespace TequalisRestaurent.Models
 {
-    public class Order
+    public class Order:IEntity
     {
         public int OrderId { get; set; }
 
