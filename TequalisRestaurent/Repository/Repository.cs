@@ -1,5 +1,4 @@
-﻿using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using TequalisRestaurent.Data;
 using TequalisRestaurent.Models;
 
@@ -38,17 +37,7 @@ namespace TequalisRestaurent.Repository
         {
             IQueryable<T> query = _dbSet;
 
-            if (options.HasWhere)
-                query = query.Where(options.Where);
-
-            if(options.HasOrderBy)
-                query = query.OrderBy(options.OrderBy);
-
-            foreach (var include in options.GetIncludes)
-            {
-                query = query.Include(include);
-            }
-
+            query = ApplyQueryOptions(query, options);
 
             return await query.Where(e=>EF.Property<Prop>(e,propertyName).Equals(prop)).ToListAsync();
         }
@@ -57,16 +46,7 @@ namespace TequalisRestaurent.Repository
         {
             IQueryable<T> query = _dbSet;
 
-            if(options.HasWhere)
-                query = query.Where(options.Where);
-
-            if(options.HasOrderBy)
-                query = query.OrderBy(options.OrderBy);
-
-            foreach (var include in options.GetIncludes)
-            {
-                query= query.Include(include);
-            }
+            query = ApplyQueryOptions(query,options);
 
             var key= _dbcontext.Model.FindEntityType(typeof(T)).FindPrimaryKey().Properties.FirstOrDefault();
 
@@ -80,6 +60,23 @@ namespace TequalisRestaurent.Repository
             _dbSet.Update(entity);
             await _dbcontext.SaveChangesAsync();
 
+        }
+
+        //TODO: Make this as an extension method
+        private IQueryable<T> ApplyQueryOptions(IQueryable<T> query, QueryOptions<T> options)
+        {
+            if (options.HasWhere)
+                query = query.Where(options.Where);
+
+            if (options.HasOrderBy)
+                query = query.OrderBy(options.OrderBy);
+
+            foreach (var include in options.GetIncludes)
+            {
+                query = query.Include(include);
+            }
+
+            return query;
         }
     }
 }
