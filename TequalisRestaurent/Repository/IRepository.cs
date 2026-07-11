@@ -12,6 +12,6 @@ namespace TequalisRestaurent.Repository
 
         Task<IEnumerable<T>> GetAllAsync();
 
-        Task<IEnumerable<T>> GetAllByPropertyAsync<Prop>(Prop prop,string propertyName, QueryOptions<T> options)
+        Task<IEnumerable<T>> GetAllByPropertyAsync<Prop>(Prop prop, string propertyName, QueryOptions<T> options);
     }
 }
