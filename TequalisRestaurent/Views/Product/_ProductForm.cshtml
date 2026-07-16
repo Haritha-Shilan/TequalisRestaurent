@@ -1,0 +1,76 @@
+﻿@model ProductFormViewModel
+
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description"></label>
+    <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Stock">Quantity In Stock</label>
+        <input asp-for="Stock" class="form-control" />
+        <span asp-validation-for="Stock" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <div class="mb-3">
+            <label>Current Image</label><br />
+
+            <img src="@Url.Content("~/images/" + Model?.ImageUrl)"
+                 width="150"
+                 class="img-thumbnail" />
+
+            <p class="text-muted">@Model.ImageUrl</p>
+        </div>
+    }
+
+        <label asp-for="ImageFile">Image Upload</label>
+        <input type="file" asp-for="ImageFile" class="form-control" name="ImageFile" />
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <label asp-for="Categories">Category</label>
+            @foreach (var category in Model.Categories)
+            {
+                <div class="form-check">
+                    @{
+                        bool isChecked = category.CategoryId == Model.SelectedCategoryId;
+                    }
+                <input type="radio" class="form-check-input" id="category_@category.CategoryId" name="SelectedCategoryId" value="@category.CategoryId" checked="@isChecked" />
+                <lable for="category_@category.CategoryId">@category.Name</lable>
+
+                </div>
+            }
+        </div>
+        <div class="col">
+            <label asp-for="Ingredients"></label>
+            @foreach (var ingredient in Model.Ingredients)
+            {
+                <div class="form-check">
+                    @{
+                        bool isChecked = Model.SelectedIngredientIds?.Contains(ingredient.IngredientId)??false;
+                    }
+
+                <input type="checkbox" id="ingredient_@ingredient.IngredientId" name="SelectedIngredientIds" value="@ingredient.IngredientId" checked="@isChecked" />
+                <label for="ingredient_@ingredient.IngredientId">@ingredient.Name</label>
+                </div>
+            }
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" asp-controller="Product" class="btn btn-outline-dark">Cancel</a>
