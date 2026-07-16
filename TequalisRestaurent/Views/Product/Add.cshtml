@@ -1,0 +1,19 @@
+﻿@model ProductFormViewModel
+
+@{
+    ViewBag.Title = $"Add Menu Item";
+}
+
+<h1>Add Menu Item</h1>
+
+<form asp-action="Add" asp-controller="Product" enctype="multipart/form-data">
+    <partial name="_ProductForm" model="Model"></partial>
+
+</form>
+
+    @section Scripts
+    {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
