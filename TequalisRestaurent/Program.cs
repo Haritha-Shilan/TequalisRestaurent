@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TequalisRestaurent.Data;
 using TequalisRestaurent.Models;
+using TequalisRestaurent.Services;
 
 namespace TequalisRestaurent
 {
@@ -20,6 +21,7 @@ namespace TequalisRestaurent
             builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true)
                 .AddEntityFrameworkStores<ApplicationDbContext>();
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<IImageService,ImageService>();
 
             var app = builder.Build();
 
