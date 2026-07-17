@@ -53,9 +53,10 @@
                     }
                 <input type="radio" class="form-check-input" id="category_@category.CategoryId" name="SelectedCategoryId" value="@category.CategoryId" checked="@isChecked" />
                 <lable for="category_@category.CategoryId">@category.Name</lable>
-
+                
                 </div>
             }
+        <span asp-validation-for="SelectedCategoryId" class="text-danger"></span>
         </div>
         <div class="col">
             <label asp-for="Ingredients"></label>
@@ -70,6 +71,7 @@
                 <label for="ingredient_@ingredient.IngredientId">@ingredient.Name</label>
                 </div>
             }
+        <span asp-validation-for="SelectedIngredientIds" class="text-danger"></span>
         </div>
     </div>
     <button type="submit" class="btn btn-primary">Save</button>

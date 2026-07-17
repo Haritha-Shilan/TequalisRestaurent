@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using TequalisRestaurent.Data;
 using TequalisRestaurent.Models;
 using TequalisRestaurent.Services;
+using TequalisRestaurent.Services.Products;
 
 namespace TequalisRestaurent
 {
@@ -22,7 +23,7 @@ namespace TequalisRestaurent
                 .AddEntityFrameworkStores<ApplicationDbContext>();
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IImageService,ImageService>();
-
+            builder.Services.AddScoped<IProductService, ProductService>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
