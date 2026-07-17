@@ -21,10 +21,15 @@ namespace TequalisRestaurent.ViewModels.Product
 
         public IFormFile? ImageFile { get; set; }
 
+
+        [Required]
+        [Range(1,int.MaxValue,ErrorMessage ="Please select category.")]
         public int SelectedCategoryId { get; set; }
 
+        [Required]
+        [MinLength(1,ErrorMessage ="Please select at least one ingredient.")]
         public List<int> SelectedIngredientIds { get; set; } = new List<int>();
-
+      
         public ICollection<CategoryViewModel> Categories { get; set; }= new HashSet<CategoryViewModel>();
 
         public ICollection<IngredientViewModel> Ingredients { get; set; }=new HashSet<IngredientViewModel>();
