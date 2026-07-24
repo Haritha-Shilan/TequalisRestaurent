@@ -54,6 +54,8 @@ namespace TequalisRestaurent.Mappers
                 ImageUrl = p.ImageUrl,
                 Price = p.Price,
                 Stock = p.Stock,
+                IsActive = p.IsActive
+                 
             });
 
         }

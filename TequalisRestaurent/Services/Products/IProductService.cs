@@ -7,7 +7,9 @@ namespace TequalisRestaurent.Services.Products
     {
         public Task<IEnumerable<ProductInfoViewModel>> GetAllProductsAsync();
 
-        public Task<bool> DeleteProductAsync(int id);
+        public Task<bool> DeactivateProductAsync(int id);
+
+        public Task<bool> ActivateProductAsync(int id);
 
         public Task<ProductFormViewModel?> GetProductFormViewModelAsync(int id);
 

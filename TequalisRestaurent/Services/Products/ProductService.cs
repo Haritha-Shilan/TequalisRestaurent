@@ -28,18 +28,21 @@ namespace TequalisRestaurent.Services.Products
             return ProductMapper.ToInfoViewModel(products);
         }
 
-        public async Task<bool> DeleteProductAsync(int id)
+        public async Task<bool> DeactivateProductAsync(int id)=> await ToggleState(id, false);
+
+        public async Task<bool> ActivateProductAsync(int id) => await ToggleState(id, true);
+        
+        private async Task<bool> ToggleState(int id,bool isActive)
         {
             var product = await _productRepository.GetByIdAsync(id, new QueryOptions<Product>());
             if (product == null)
                 return false;
 
-            await _productRepository.DeleteAsync(id);
+            product.IsActive = isActive;
 
-            _imageService.DeleteImage(product.ImageUrl);
+            await _productRepository.UpdateAsync(product);
 
             return true;
-
         }
 
         private async Task<Product?> GetProductByIdAsync(int id)=>

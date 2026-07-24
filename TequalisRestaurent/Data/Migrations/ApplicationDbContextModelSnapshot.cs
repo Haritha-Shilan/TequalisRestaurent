@@ -391,6 +391,9 @@ namespace TequalisRestaurent.Data.Migrations
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
@@ -413,6 +416,7 @@ namespace TequalisRestaurent.Data.Migrations
                             CategoryId = 2,
                             Description = "A delicious beef taco",
                             ImageUrl = "https://via.placeholder.com/150",
+                            IsActive = true,
                             Name = "Beef Taco",
                             Price = 2.50m,
                             Stock = 100
@@ -423,6 +427,7 @@ namespace TequalisRestaurent.Data.Migrations
                             CategoryId = 2,
                             Description = "A delicious chicken taco",
                             ImageUrl = "https://via.placeholder.com/150",
+                            IsActive = true,
                             Name = "Chicken Taco",
                             Price = 1.99m,
                             Stock = 101
@@ -433,6 +438,7 @@ namespace TequalisRestaurent.Data.Migrations
                             CategoryId = 2,
                             Description = "A delicious fish taco",
                             ImageUrl = "https://via.placeholder.com/150",
+                            IsActive = true,
                             Name = "Fish Taco",
                             Price = 3.99m,
                             Stock = 90

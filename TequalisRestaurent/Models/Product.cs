@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.Eventing.Reader;
 
 namespace TequalisRestaurent.Models
 {
@@ -18,6 +19,8 @@ namespace TequalisRestaurent.Models
         public int CategoryId { get; set; }
 
         public string? ImageUrl { get; set; } = "https://via.placeholder.com/150";
+
+        public bool IsActive { get; set; } =true;
 
         [ValidateNever]
         public Category? Category { get; set; }
