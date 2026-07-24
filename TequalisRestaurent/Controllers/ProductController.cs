@@ -19,13 +19,19 @@ namespace TequalisRestaurent.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Delete(int id)
+        public async Task<IActionResult> Deactivate(int id) =>await ToggleState(id, false);
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Activate(int id) => await ToggleState(id, true);
+
+        private async Task<IActionResult> ToggleState(int id,bool isActive)
         {
-            var success = await _productService.DeleteProductAsync(id);
+            var success = isActive? await _productService.ActivateProductAsync(id) : await _productService.DeactivateProductAsync(id);
             if (!success)
                 return NotFound();
 
-            return RedirectToAction(nameof(Index));        
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpGet]
